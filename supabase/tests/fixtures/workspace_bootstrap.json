@@ -1,0 +1,47 @@
+{
+  "protocolVersion": 1,
+  "sourceSchemaVersion": 32,
+  "workspaceId": "10000000-0000-4000-8000-000000000001",
+  "deviceId": "10000000-0000-4000-8000-000000000002",
+  "opId": "10000000-0000-4000-8000-000000000003",
+  "baseVersion": "0",
+  "createdAt": "2026-12-22T12:00:00.000Z",
+  "type": "create_workspace",
+  "payload": {
+    "name": "Familia",
+    "ownerName": "David",
+    "kind": "familiar",
+    "currency": "MXN",
+    "timezone": "America/Mexico_City",
+    "accounts": {
+      "patrimonio": {
+        "id": "10000000-0000-4000-8000-000000000010",
+        "createdAt": "2026-12-22T12:00:00.000Z"
+      },
+      "ingreso": {
+        "id": "10000000-0000-4000-8000-000000000011",
+        "createdAt": "2026-12-22T12:00:00.000Z"
+      },
+      "gasto": {
+        "id": "10000000-0000-4000-8000-000000000012",
+        "createdAt": "2026-12-22T12:00:00.000Z"
+      },
+      "financiamiento_externo": {
+        "id": "10000000-0000-4000-8000-000000000013",
+        "createdAt": "2026-12-22T12:00:00.000Z"
+      },
+      "cuenta_por_cobrar": {
+        "id": "10000000-0000-4000-8000-000000000014",
+        "createdAt": "2026-12-22T12:00:00.000Z"
+      },
+      "efectivo": {
+        "id": "10000000-0000-4000-8000-000000000015",
+        "createdAt": "2026-12-22T12:00:00.000Z"
+      },
+      "debito": {
+        "id": "10000000-0000-4000-8000-000000000016",
+        "createdAt": "2026-12-22T12:00:00.000Z"
+      }
+    }
+  }
+}

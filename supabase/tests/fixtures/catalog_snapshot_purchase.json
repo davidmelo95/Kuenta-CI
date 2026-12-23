@@ -1,0 +1,93 @@
+{
+  "product": {
+    "protocolVersion": 1,
+    "sourceSchemaVersion": 32,
+    "workspaceId": "10000000-0000-4000-8000-000000000001",
+    "deviceId": "10000000-0000-4000-8000-000000000002",
+    "opId": "10000000-0000-4000-8000-000000000300",
+    "baseVersion": "0",
+    "createdAt": "2026-12-01T12:00:00.000Z",
+    "type": "create_catalog_product",
+    "payload": {
+      "productId": "10000000-0000-4000-8000-000000000301",
+      "name": "Cemento gris",
+      "brand": "Marca de prueba",
+      "kind": "product",
+      "presentation": {
+        "quantity": "50",
+        "unit": "kg"
+      }
+    }
+  },
+  "purchase": {
+    "protocolVersion": 1,
+    "sourceSchemaVersion": 32,
+    "workspaceId": "10000000-0000-4000-8000-000000000001",
+    "deviceId": "10000000-0000-4000-8000-000000000002",
+    "baseVersion": "0",
+    "createdAt": "2026-12-01T12:00:00.000Z",
+    "opId": "10000000-0000-4000-8000-000000000204",
+    "type": "itemized_expense",
+    "payload": {
+      "purchase": {
+        "protocolVersion": 1,
+        "sourceSchemaVersion": 32,
+        "workspaceId": "10000000-0000-4000-8000-000000000001",
+        "deviceId": "10000000-0000-4000-8000-000000000002",
+        "baseVersion": "0",
+        "createdAt": "2026-12-01T12:00:00.000Z",
+        "opId": "10000000-0000-4000-8000-000000000200",
+        "type": "expense",
+        "payload": {
+          "entryId": "10000000-0000-4000-8000-000000000201",
+          "debitLineId": "10000000-0000-4000-8000-000000000202",
+          "creditLineId": "10000000-0000-4000-8000-000000000203",
+          "feeLineId": null,
+          "currency": "MXN",
+          "amountCents": "120000",
+          "feeCents": "0",
+          "economicDate": "2026-12-01",
+          "description": "Compra",
+          "merchant": "Ferretería",
+          "notes": null,
+          "tags": [],
+          "categoryId": null,
+          "fromAccountId": "10000000-0000-4000-8000-000000000016",
+          "toAccountId": null
+        }
+      },
+      "items": [
+        {
+          "id": "material-a",
+          "description": "Material A",
+          "quantity": "2.5",
+          "unit": "kg",
+          "grossCents": "75000",
+          "discountCents": "10000",
+          "taxCents": "5000",
+          "netCents": "70000",
+          "catalogSnapshot": {
+            "productId": "10000000-0000-4000-8000-000000000301",
+            "name": "Cemento gris",
+            "brand": "Marca de prueba",
+            "kind": "product",
+            "presentation": {
+              "quantity": "50",
+              "unit": "kg"
+            }
+          }
+        },
+        {
+          "id": "material-b",
+          "description": "Material B",
+          "quantity": "1",
+          "unit": "pza",
+          "grossCents": "50000",
+          "discountCents": "0",
+          "taxCents": "0",
+          "netCents": "50000"
+        }
+      ]
+    }
+  }
+}

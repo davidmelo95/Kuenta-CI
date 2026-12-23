@@ -1,0 +1,242 @@
+name: PostgreSQL — Kuenta+ cloud baseline
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sql-baseline:
+    name: PostgreSQL 15 · RLS and RPC baseline (isolated)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: kuenta_ci_disposable
+          POSTGRES_DB: kuenta_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d kuenta_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: kuenta_ci_disposable
+      PGDATABASE: kuenta_ci
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install PostgreSQL client
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends postgresql-client
+      - name: Set up disposable auth-role fixture
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/ci_auth_fixture.sql
+      - name: Apply baseline migration
+        run: psql -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/0001_initial_schema.sql
+      - name: Apply ledger integrity migration
+        run: psql -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/0002_ledger_integrity_guards.sql
+      - name: Assert test roles and RLS
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/ci_rls_preflight.sql
+      - name: Execute existing SQL isolation and ledger suite
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/rls_isolation.sql
+
+      - name: Verify coowner attribution and ledger guards
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/ledger_integrity_guards.sql
+
+      # Earlier suites exercise the historical baseline before membership DML is closed.
+      - name: Apply staged membership guard migration
+        run: psql -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/0003_membership_guards.sql
+      - name: Recheck RLS after membership migration
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/ci_rls_preflight.sql
+      - name: Verify membership guard and staged role command
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/membership_guards.sql
+
+      - name: Apply staged presentation migration
+        run: psql -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/0004_presentation_privacy.sql
+      - name: Verify presentation RLS after migration
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/ci_rls_preflight.sql
+      - name: Verify shared defaults and private overrides
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/presentation_privacy.sql
+
+      - name: Apply staged budget allocation migration
+        run: psql -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/0005_budget_member_allocations.sql
+      - name: Verify budget allocation RLS
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/ci_rls_preflight.sql
+      - name: Verify member budget allocation integrity
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/budget_member_allocations.sql
+
+      - name: Apply staged purchase attribution migration
+        run: psql -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/0006_purchase_attribution.sql
+      - name: Verify purchase attribution RLS
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/ci_rls_preflight.sql
+      - name: Verify purchase attribution history
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/purchase_attribution.sql
+
+      - name: Apply staged detail and refund migration
+        run: psql -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/0007_expense_detail_refunds.sql
+      - name: Verify expense detail RLS
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/ci_rls_preflight.sql
+      - name: Verify expense detail and commercial refunds
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/expense_detail_refunds.sql
+
+      - name: Apply staged atomic refund migration
+        run: psql -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/0008_atomic_commercial_refund.sql
+      - name: Verify atomic refund RLS
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/ci_rls_preflight.sql
+      - name: Verify atomic commercial refund
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/atomic_commercial_refund.sql
+
+      - name: Apply account identity guards
+        run: psql -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/0009_account_identity.sql
+      - name: Recheck RLS after account guards
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/ci_rls_preflight.sql
+      - name: Verify actual concurrent PostgreSQL sessions
+        run: python3 supabase/tests/concurrent_refunds.py
+
+      - name: Apply final closed permission boundary
+        run: psql -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/0010_closed_client_boundary.sql
+      - name: Verify final RLS baseline
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/ci_rls_preflight.sql
+      - name: Audit final effective privileges and health probe
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/final_client_boundary.sql
+
+      - name: Apply staged wire refund protocol
+        run: psql -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/0011_cloud_refund_envelope.sql
+      - name: Verify staged wire refund protocol
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/cloud_refund_envelope.sql
+      - name: Audit final protocol boundary
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/cloud_protocol_boundary.sql
+
+      - name: Apply portable wire contract alignment
+        run: psql -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/0012_wire_validation_parity.sql
+      - name: Verify shared TypeScript and PostgreSQL vectors
+        run: python3 supabase/tests/wire_validation_vectors.py
+      - name: Verify protocol after alignment
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/cloud_refund_envelope.sql
+      - name: Audit closed boundary after alignment
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/cloud_protocol_boundary.sql
+
+      - name: Apply workspace bootstrap contract
+        run: psql -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/0013_workspace_bootstrap.sql
+      - name: Verify workspace bootstrap
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/workspace_bootstrap.sql
+      - name: Audit closed bootstrap boundary
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/workspace_bootstrap_boundary.sql
+
+      - name: Apply account opening contract
+        run: psql -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/0014_account_opening.sql
+      - name: Verify atomic account opening
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/account_opening.sql
+      - name: Audit closed account boundary
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/account_opening_boundary.sql
+
+      - name: Apply staged category hierarchy
+        run: psql -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/0015_category_commands.sql
+      - name: Verify category creation and archival
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/category_commands.sql
+      - name: Audit closed category boundary
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/category_commands_boundary.sql
+
+      - name: Apply ordinary ledger contract
+        run: psql -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/0016_ordinary_ledger.sql
+      - name: Verify ordinary ledger command integrity
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/ordinary_ledger.sql
+      - name: Audit closed ordinary ledger boundary
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/ordinary_ledger_boundary.sql
+
+      - name: Apply staged cash adjustment and reversal
+        run: psql -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/0017_ledger_adjustments.sql
+      - name: Verify cash adjustment and reversal integrity
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/ledger_adjustments.sql
+      - name: Audit closed adjustment boundary
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/ledger_adjustments_boundary.sql
+
+      - name: Apply staged atomic correction
+        run: psql -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/0018_atomic_ledger_correction.sql
+      - name: Verify atomic ledger correction
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/ledger_correction.sql
+      - name: Audit closed correction boundary
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/ledger_correction_boundary.sql
+
+      - name: Apply common retroactive ledger guards
+        run: psql -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/0019_cash_checkpoint_guards.sql
+      - name: Verify cash checkpoint protection across commands
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/cash_checkpoint_guards.sql
+      - name: Recheck ordinary ledger after common guards
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/ordinary_ledger.sql
+      - name: Recheck adjustments after common guards
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/ledger_adjustments.sql
+      - name: Recheck corrections after common guards
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/ledger_correction.sql
+      - name: Audit closed checkpoint boundary
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/cash_checkpoint_boundary.sql
+
+      - name: Apply staged atomic itemized purchase
+        run: psql -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/0020_itemized_purchase.sql
+      - name: Verify atomic itemized purchase and refund integration
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/itemized_purchase.sql
+      - name: Audit closed itemized purchase boundary
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/itemized_purchase_boundary.sql
+
+      - name: Apply staged product catalog and purchase snapshots
+        run: psql -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/0021_catalog_purchase_snapshots.sql
+      - name: Verify product identity and historical purchase snapshots
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/catalog_purchase_snapshots.sql
+      - name: Recheck itemized purchases after catalog snapshots
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/itemized_purchase.sql
+      - name: Audit closed product catalog boundary
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/catalog_purchase_snapshots_boundary.sql
+
+      - name: Apply historical refund evidence guards
+        run: psql -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/0022_historical_refund_evidence.sql
+      - name: Verify archived catalog refund evidence and cumulative caps
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/historical_refund_evidence.sql
+      - name: Recheck itemized purchase and refund integration
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/itemized_purchase.sql
+      - name: Audit closed historical refund boundary
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/historical_refund_boundary.sql
+
+      - name: Apply staged commercial refund reversal
+        run: psql -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/0023_refund_reversal.sql
+      - name: Verify commercial refund reversal and restored item caps
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/refund_reversal.sql
+      - name: Recheck historical refund evidence
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/historical_refund_evidence.sql
+      - name: Audit closed refund reversal boundary
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/refund_reversal_boundary.sql
+
+      - name: Apply staged historical itemization
+        run: psql -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/0024_historical_itemization.sql
+      - name: Verify historical refund detail and unchanged ledger
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/historical_itemization.sql
+      - name: Audit closed historical itemization boundary
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/historical_itemization_boundary.sql
+
+      - name: Apply staged credit instrument mutations
+        run: psql -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/0025_credit_instruments.sql
+      - name: Verify credit instrument identity and shared line
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/credit_instruments.sql
+      - name: Recheck ordinary account opening after instrument guard
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/account_opening.sql
+      - name: Audit closed credit instrument boundary
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/credit_instruments_boundary.sql
+
+      - name: Apply staged credit instrument provenance
+        run: psql -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/0026_credit_instrument_provenance.sql
+      - name: Verify shared credit provenance and historical reversals
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/credit_instrument_provenance.sql
+      - name: Recheck ordinary and itemized ledger after provenance
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/ordinary_ledger.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/itemized_purchase.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/ledger_correction.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/refund_reversal.sql
+      - name: Audit closed provenance boundary
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/credit_provenance_boundary.sql

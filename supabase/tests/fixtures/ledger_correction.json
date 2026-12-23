@@ -1,0 +1,64 @@
+{
+  "protocolVersion": 1,
+  "sourceSchemaVersion": 32,
+  "workspaceId": "10000000-0000-4000-8000-000000000001",
+  "deviceId": "10000000-0000-4000-8000-000000000002",
+  "createdAt": "2026-12-01T12:00:00.000Z",
+  "opId": "10000000-0000-4000-8000-000000000104",
+  "baseVersion": "1",
+  "type": "correct_entry",
+  "payload": {
+    "reversal": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "createdAt": "2026-12-01T12:00:00.000Z",
+      "opId": "10000000-0000-4000-8000-000000000105",
+      "baseVersion": "1",
+      "type": "reverse_entry",
+      "payload": {
+        "entryId": "10000000-0000-4000-8000-000000000106",
+        "originalEntryId": "10000000-0000-4000-8000-000000000101",
+        "reason": "Importe incorrecto",
+        "lines": [
+          {
+            "originalLineId": "10000000-0000-4000-8000-000000000102",
+            "reversalLineId": "10000000-0000-4000-8000-000000000107"
+          },
+          {
+            "originalLineId": "10000000-0000-4000-8000-000000000103",
+            "reversalLineId": "10000000-0000-4000-8000-000000000108"
+          }
+        ]
+      }
+    },
+    "replacement": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "createdAt": "2026-12-01T12:00:00.000Z",
+      "opId": "10000000-0000-4000-8000-000000000109",
+      "baseVersion": "0",
+      "type": "expense",
+      "payload": {
+        "entryId": "10000000-0000-4000-8000-000000000110",
+        "debitLineId": "10000000-0000-4000-8000-000000000111",
+        "creditLineId": "10000000-0000-4000-8000-000000000112",
+        "feeLineId": null,
+        "currency": "MXN",
+        "amountCents": "100000",
+        "feeCents": "0",
+        "economicDate": "2026-12-01",
+        "description": "Compra",
+        "merchant": null,
+        "notes": null,
+        "tags": [],
+        "categoryId": null,
+        "fromAccountId": "10000000-0000-4000-8000-000000000016",
+        "toAccountId": null
+      }
+    }
+  }
+}

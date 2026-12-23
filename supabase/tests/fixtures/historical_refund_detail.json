@@ -1,0 +1,55 @@
+{
+  "protocolVersion": 1,
+  "sourceSchemaVersion": 32,
+  "workspaceId": "10000000-0000-4000-8000-000000000001",
+  "deviceId": "10000000-0000-4000-8000-000000000002",
+  "opId": "10000000-0000-4000-8000-000000000501",
+  "baseVersion": "4",
+  "createdAt": "2026-12-03T12:00:00.000Z",
+  "type": "attach_historical_refund_detail",
+  "payload": {
+    "purchaseEntryId": "10000000-0000-4000-8000-000000000201",
+    "items": [
+      {
+        "id": "material-a",
+        "description": "Material A",
+        "quantity": "2.5",
+        "unit": "kg",
+        "grossCents": "75000",
+        "discountCents": "10000",
+        "taxCents": "5000",
+        "netCents": "70000"
+      },
+      {
+        "id": "material-b",
+        "description": "Material B",
+        "quantity": "1",
+        "unit": "pza",
+        "grossCents": "50000",
+        "discountCents": "0",
+        "taxCents": "0",
+        "netCents": "50000"
+      }
+    ],
+    "refunds": [
+      {
+        "refundEntryId": "10000000-0000-4000-8000-000000000502",
+        "items": [
+          {
+            "itemId": "material-a",
+            "amountCents": "30000"
+          }
+        ]
+      },
+      {
+        "refundEntryId": "10000000-0000-4000-8000-000000000503",
+        "items": [
+          {
+            "itemId": "material-a",
+            "amountCents": "40000"
+          }
+        ]
+      }
+    ]
+  }
+}

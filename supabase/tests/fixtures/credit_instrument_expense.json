@@ -1,0 +1,28 @@
+{
+  "protocolVersion": 1,
+  "sourceSchemaVersion": 32,
+  "workspaceId": "10000000-0000-4000-8000-000000000001",
+  "deviceId": "10000000-0000-4000-8000-000000000002",
+  "opId": "10000000-0000-4000-8000-000000000610",
+  "baseVersion": "0",
+  "createdAt": "2026-12-01T12:00:00.000Z",
+  "type": "expense",
+  "payload": {
+    "entryId": "10000000-0000-4000-8000-000000000611",
+    "debitLineId": "10000000-0000-4000-8000-000000000612",
+    "creditLineId": "10000000-0000-4000-8000-000000000613",
+    "feeLineId": null,
+    "currency": "MXN",
+    "amountCents": "120000",
+    "feeCents": "0",
+    "economicDate": "2026-12-01",
+    "description": "Compra adicional",
+    "merchant": null,
+    "notes": null,
+    "tags": [],
+    "categoryId": null,
+    "fromAccountId": "10000000-0000-4000-8000-000000000602",
+    "toAccountId": null,
+    "creditInstrumentId": "10000000-0000-4000-8000-000000000603"
+  }
+}

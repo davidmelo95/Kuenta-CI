@@ -1,0 +1,1921 @@
+[
+  {
+    "name": "valid_baseline",
+    "accepted": true,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          },
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "valid_unitemized",
+    "accepted": true,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": []
+      }
+    }
+  },
+  {
+    "name": "valid_max_bigint",
+    "accepted": true,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "9223372036854775807",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "9223372036854775807",
+        "economicDate": "2026-12-22",
+        "items": []
+      }
+    }
+  },
+  {
+    "name": "valid_above_js_safe_integer",
+    "accepted": true,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "9007199254740993",
+        "economicDate": "2026-12-22",
+        "items": []
+      }
+    }
+  },
+  {
+    "name": "valid_leap_day",
+    "accepted": true,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2024-02-29T00:00:00.001Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2024-02-29",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          },
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "valid_max_id",
+    "accepted": true,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "amountCents": "30000"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "valid_portable_id",
+    "accepted": true,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "ABC-1_v2.3:4",
+            "amountCents": "30000"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "valid_currency_usd",
+    "accepted": true,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "USD",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          },
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "valid_currency_eur",
+    "accepted": true,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "EUR",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          },
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "valid_reordered_items",
+    "accepted": true,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          },
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "future_protocol",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 2,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          },
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "old_schema",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 31,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          },
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "future_schema",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 33,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          },
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "unsupported_expense",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "expense",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          },
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "local_navigation",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "switch_workspace",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          },
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "restore",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "full_state_replace",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          },
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "actor_injection",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          },
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          }
+        ]
+      },
+      "actorUserId": "10000000-0000-4000-8000-000000000009"
+    }
+  },
+  {
+    "name": "secret",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          },
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          }
+        ]
+      },
+      "token": "synthetic"
+    }
+  },
+  {
+    "name": "numeric_revision",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": 2,
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          },
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "revision_zero",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "0",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          },
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "revision_overflow",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "9223372036854775808",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          },
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "revision_leading_zero",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "02",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          },
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "revision_whitespace",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2\n",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          },
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "uuid_uppercase",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "ABCDEF00-0000-4000-8000-000000000000",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          },
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "uuid_trailing_newline",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003\n",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          },
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "uuid_nil",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "00000000-0000-0000-0000-000000000000",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          },
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "timestamp_bad_day",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-02-29T00:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          },
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "timestamp_offset",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T15:00:00.000-06:00",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          },
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "timestamp_no_millis",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          },
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "timestamp_24h",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T24:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          },
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "timestamp_leap_second",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T23:59:60.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          },
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "amount_number",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": 30000,
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          },
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "amount_negative",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "-1",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          },
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "amount_zero",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "0",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          },
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "amount_fraction",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "1.5",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          },
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "amount_scientific",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "1e3",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          },
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "amount_overflow",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "9223372036854775808",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          },
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "amount_trailing_newline",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000\n",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          },
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "currency_invalid",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "JPY",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          },
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "date_bad_leap",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-02-29",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          },
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "date_bad_month",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-13-01",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          },
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "date_zero_year",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "0000-01-01",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          },
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "date_bad_day",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-04-31",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          },
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "same_entry",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000004",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          },
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "same_line",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000007",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          },
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "notes_unmapped",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          },
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          }
+        ],
+        "notes": "preserve in local"
+      }
+    }
+  },
+  {
+    "name": "item_duplicate",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "15000"
+          },
+          {
+            "itemId": "a",
+            "amountCents": "15000"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "item_total_mismatch",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "29999"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "item_numeric",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": 30000
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "item_extra",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "30000",
+            "categoryId": "10000000-0000-4000-8000-000000000010"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "item_blank",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": " ",
+            "amountCents": "30000"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "item_unicode",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "artículo",
+            "amountCents": "30000"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "item_emoji",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "📦",
+            "amountCents": "30000"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "item_nbsp",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a ",
+            "amountCents": "30000"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "item_newline",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a\n",
+            "amountCents": "30000"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "item_overlength",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "amountCents": "30000"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "null_items",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": null
+      }
+    }
+  },
+  {
+    "name": "missing_device",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund",
+      "payload": {
+        "purchaseEntryId": "10000000-0000-4000-8000-000000000004",
+        "destinationAccountId": "10000000-0000-4000-8000-000000000005",
+        "refundEntryId": "10000000-0000-4000-8000-000000000006",
+        "debitLineId": "10000000-0000-4000-8000-000000000007",
+        "creditLineId": "10000000-0000-4000-8000-000000000008",
+        "currency": "MXN",
+        "amountCents": "30000",
+        "economicDate": "2026-12-22",
+        "items": [
+          {
+            "itemId": "a",
+            "amountCents": "17500"
+          },
+          {
+            "itemId": "b",
+            "amountCents": "12500"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "missing_payload",
+    "accepted": false,
+    "command": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000003",
+      "baseVersion": "2",
+      "createdAt": "2026-12-22T21:00:00.000Z",
+      "type": "refund"
+    }
+  },
+  {
+    "name": "null_command",
+    "accepted": false,
+    "command": null
+  },
+  {
+    "name": "array_command",
+    "accepted": false,
+    "command": []
+  }
+]
