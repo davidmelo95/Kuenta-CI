@@ -317,3 +317,15 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_purchase.sql
       - name: Audit closed MSI credit refund boundary
         run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_credit_refund_boundary.sql
+
+      - name: Apply staged MSI adjusted refund and restoration
+        run: psql -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/0034_msi_schedule_refund.sql
+      - name: Verify adjusted refund and restoration
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_schedule_refund.sql
+      - name: Recheck MSI credit, calendar, settlement and undo
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_credit_refund.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_calendar_revision.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_settlement_undo.sql
+      - name: Audit closed adjusted refund boundary
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_schedule_refund_boundary.sql
