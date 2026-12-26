@@ -294,3 +294,14 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_payment_changes.sql
       - name: Audit closed settlement undo boundary
         run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_settlement_undo_boundary.sql
+
+      - name: Apply staged MSI calendar revision
+        run: psql -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/0032_msi_calendar_revision.sql
+      - name: Verify prospective calendar and unchanged ledger
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_calendar_revision.sql
+      - name: Recheck MSI settlement undo and individual payment
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_settlement_undo.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_installment_payment.sql
+      - name: Audit closed calendar revision boundary
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_calendar_revision_boundary.sql

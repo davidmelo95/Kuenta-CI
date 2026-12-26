@@ -1,0 +1,27 @@
+{
+  "protocolVersion": 1,
+  "sourceSchemaVersion": 32,
+  "workspaceId": "10000000-0000-4000-8000-000000000001",
+  "deviceId": "10000000-0000-4000-8000-000000000002",
+  "opId": "10000000-0000-4000-8000-000000000681",
+  "baseVersion": "2",
+  "createdAt": "2026-12-01T12:00:00.000Z",
+  "type": "revise_msi_calendar",
+  "payload": {
+    "planId": "10000000-0000-4000-8000-000000000621",
+    "effectiveDate": "2024-02-10",
+    "reason": "Calendario confirmado por el banco",
+    "changes": [
+      {
+        "number": 2,
+        "dueDate": "2024-03-05",
+        "amountCents": "3000"
+      },
+      {
+        "number": 3,
+        "dueDate": "2024-04-05",
+        "amountCents": "3667"
+      }
+    ]
+  }
+}
