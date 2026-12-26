@@ -263,3 +263,14 @@ jobs:
         run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_purchase.sql
       - name: Audit closed MSI payment boundary
         run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_installment_payment_boundary.sql
+
+      - name: Apply staged MSI assignment and reversal contract
+        run: psql -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/0029_msi_payment_changes.sql
+      - name: Verify assignment, unassignment and native payment reversal
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_payment_changes.sql
+      - name: Recheck MSI origination and individual payment
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_purchase.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_installment_payment.sql
+      - name: Audit closed MSI payment change boundary
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_payment_changes_boundary.sql

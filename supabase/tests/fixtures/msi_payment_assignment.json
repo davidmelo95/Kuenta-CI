@@ -1,0 +1,16 @@
+{
+  "protocolVersion": 1,
+  "sourceSchemaVersion": 32,
+  "workspaceId": "10000000-0000-4000-8000-000000000001",
+  "deviceId": "10000000-0000-4000-8000-000000000002",
+  "opId": "10000000-0000-4000-8000-000000000641",
+  "baseVersion": "1",
+  "createdAt": "2026-12-01T12:00:00.000Z",
+  "type": "assign_msi_payment",
+  "payload": {
+    "planId": "10000000-0000-4000-8000-000000000621",
+    "entryId": "10000000-0000-4000-8000-000000000631",
+    "installmentNumber": 1,
+    "reason": "Aplicación bancaria confirmada"
+  }
+}
