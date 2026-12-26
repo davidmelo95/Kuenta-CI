@@ -274,3 +274,12 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_installment_payment.sql
       - name: Audit closed MSI payment change boundary
         run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_payment_changes_boundary.sql
+
+      - name: Apply staged MSI early settlement contract
+        run: psql -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/0030_msi_settlement.sql
+      - name: Verify early settlement and existing payment allocation
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_settlement.sql
+      - name: Recheck MSI payment changes after settlement
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_payment_changes.sql
+      - name: Audit closed MSI settlement boundary
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_settlement_boundary.sql

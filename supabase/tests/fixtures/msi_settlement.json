@@ -1,0 +1,41 @@
+{
+  "protocolVersion": 1,
+  "sourceSchemaVersion": 32,
+  "workspaceId": "10000000-0000-4000-8000-000000000001",
+  "deviceId": "10000000-0000-4000-8000-000000000002",
+  "opId": "10000000-0000-4000-8000-000000000665",
+  "baseVersion": "2",
+  "createdAt": "2026-12-01T12:00:00.000Z",
+  "type": "settle_msi",
+  "payload": {
+    "planId": "10000000-0000-4000-8000-000000000621",
+    "reason": "Aplicación bancaria confirmada",
+    "payment": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000661",
+      "baseVersion": "0",
+      "createdAt": "2026-12-01T12:00:00.000Z",
+      "type": "card_payment",
+      "payload": {
+        "entryId": "10000000-0000-4000-8000-000000000662",
+        "debitLineId": "10000000-0000-4000-8000-000000000663",
+        "creditLineId": "10000000-0000-4000-8000-000000000664",
+        "feeLineId": null,
+        "currency": "MXN",
+        "amountCents": "6667",
+        "feeCents": "0",
+        "economicDate": "2024-02-10",
+        "description": "Liquidación confirmada",
+        "merchant": null,
+        "notes": null,
+        "tags": [],
+        "categoryId": null,
+        "fromAccountId": "10000000-0000-4000-8000-000000000016",
+        "toAccountId": "10000000-0000-4000-8000-000000000602"
+      }
+    }
+  }
+}
