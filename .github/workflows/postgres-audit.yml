@@ -305,3 +305,15 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_installment_payment.sql
       - name: Audit closed calendar revision boundary
         run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_calendar_revision_boundary.sql
+
+      - name: Apply staged MSI commercial credit without schedule reduction
+        run: psql -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/0033_msi_credit_refund.sql
+      - name: Verify MSI credit-only refund and reversal
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_credit_refund.sql
+      - name: Recheck ordinary refund and MSI calendar
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/refund_reversal.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_calendar_revision.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_purchase.sql
+      - name: Audit closed MSI credit refund boundary
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_credit_refund_boundary.sql

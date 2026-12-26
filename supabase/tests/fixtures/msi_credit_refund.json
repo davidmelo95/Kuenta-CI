@@ -1,0 +1,21 @@
+{
+  "protocolVersion": 1,
+  "sourceSchemaVersion": 32,
+  "workspaceId": "10000000-0000-4000-8000-000000000001",
+  "deviceId": "10000000-0000-4000-8000-000000000002",
+  "opId": "10000000-0000-4000-8000-000000000691",
+  "baseVersion": "1",
+  "createdAt": "2026-12-01T12:00:00.000Z",
+  "type": "msi_credit_refund",
+  "payload": {
+    "purchaseEntryId": "10000000-0000-4000-8000-000000000611",
+    "destinationAccountId": "10000000-0000-4000-8000-000000000602",
+    "refundEntryId": "10000000-0000-4000-8000-000000000692",
+    "debitLineId": "10000000-0000-4000-8000-000000000693",
+    "creditLineId": "10000000-0000-4000-8000-000000000694",
+    "currency": "MXN",
+    "amountCents": "2000",
+    "economicDate": "2024-02-05",
+    "items": []
+  }
+}
