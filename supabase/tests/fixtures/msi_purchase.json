@@ -1,0 +1,45 @@
+{
+  "protocolVersion": 1,
+  "sourceSchemaVersion": 32,
+  "workspaceId": "10000000-0000-4000-8000-000000000001",
+  "deviceId": "10000000-0000-4000-8000-000000000002",
+  "opId": "10000000-0000-4000-8000-000000000620",
+  "baseVersion": "0",
+  "createdAt": "2026-12-01T12:00:00.000Z",
+  "type": "create_msi_purchase",
+  "payload": {
+    "planId": "10000000-0000-4000-8000-000000000621",
+    "description": "Compra de prueba",
+    "months": 3,
+    "purchase": {
+      "protocolVersion": 1,
+      "sourceSchemaVersion": 32,
+      "workspaceId": "10000000-0000-4000-8000-000000000001",
+      "deviceId": "10000000-0000-4000-8000-000000000002",
+      "opId": "10000000-0000-4000-8000-000000000610",
+      "baseVersion": "0",
+      "createdAt": "2026-12-01T12:00:00.000Z",
+      "type": "expense",
+      "payload": {
+        "entryId": "10000000-0000-4000-8000-000000000611",
+        "debitLineId": "10000000-0000-4000-8000-000000000612",
+        "creditLineId": "10000000-0000-4000-8000-000000000613",
+        "feeLineId": null,
+        "currency": "MXN",
+        "amountCents": "10000",
+        "feeCents": "0",
+        "economicDate": "2024-01-31",
+        "description": "Compra de prueba (3 MSI)",
+        "merchant": null,
+        "notes": null,
+        "tags": [
+          "msi"
+        ],
+        "categoryId": null,
+        "fromAccountId": "10000000-0000-4000-8000-000000000602",
+        "toAccountId": null,
+        "creditInstrumentId": "10000000-0000-4000-8000-000000000603"
+      }
+    }
+  }
+}

@@ -1,5 +1,10 @@
 name: PostgreSQL — Kuenta+ cloud baseline
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'supabase/**'
+      - '.github/workflows/postgres-audit.yml'
   workflow_dispatch:
 
 permissions:
@@ -240,3 +245,12 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -f supabase/tests/refund_reversal.sql
       - name: Audit closed provenance boundary
         run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/credit_provenance_boundary.sql
+
+      - name: Apply staged MSI purchase contract
+        run: psql -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/0027_msi_purchase.sql
+      - name: Verify exact MSI origination and blocked ordinary operations
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_purchase.sql
+      - name: Recheck ordinary credit provenance after MSI
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/credit_instrument_provenance.sql
+      - name: Audit closed MSI boundary
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_purchase_boundary.sql
