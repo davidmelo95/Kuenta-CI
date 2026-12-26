@@ -254,3 +254,12 @@ jobs:
         run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/credit_instrument_provenance.sql
       - name: Audit closed MSI boundary
         run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_purchase_boundary.sql
+
+      - name: Apply staged MSI installment payment
+        run: psql -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/0028_msi_installment_payment.sql
+      - name: Verify MSI payment and duplicate prevention
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_installment_payment.sql
+      - name: Recheck MSI origination after payment
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_purchase.sql
+      - name: Audit closed MSI payment boundary
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_installment_payment_boundary.sql
