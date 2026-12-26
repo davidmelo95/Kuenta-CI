@@ -283,3 +283,14 @@ jobs:
         run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_payment_changes.sql
       - name: Audit closed MSI settlement boundary
         run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_settlement_boundary.sql
+
+      - name: Apply staged MSI settlement undo
+        run: psql -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/0031_msi_settlement_undo.sql
+      - name: Verify settlement reversal and unassignment
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_settlement_undo.sql
+      - name: Recheck MSI settlement and individual payment changes
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_settlement.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_payment_changes.sql
+      - name: Audit closed settlement undo boundary
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_settlement_undo_boundary.sql
