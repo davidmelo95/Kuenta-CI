@@ -381,7 +381,16 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -f supabase/tests/loan_payment_reversal.sql
           psql -X -v ON_ERROR_STOP=1 -f supabase/tests/generated_loan.sql
           psql -X -v ON_ERROR_STOP=1 -f supabase/tests/multi_loan_payment.sql
+      - name: Apply staged extra loan payment components
+        run: psql -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/0041_extra_loan_payment.sql
+      - name: Verify extra charges and paid-loan reversal
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/extra_loan_payment.sql
+      - name: Recheck earlier loan suites
+        run: |
+          for suite in contract_loans loan_payment_reversal generated_loan multi_loan_payment early_loan_payoff; do
+            psql -X -v ON_ERROR_STOP=1 -f "supabase/tests/${suite}.sql"
+          done
       - name: Verify real concurrent MSI operations
         run: python3 supabase/tests/concurrent_msi.py
-      - name: Recheck closed early-loan boundary after concurrency
-        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/early_loan_payoff_boundary.sql
+      - name: Recheck closed extra-loan boundary after concurrency
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/extra_loan_payment_boundary.sql
