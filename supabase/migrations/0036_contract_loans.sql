@@ -184,7 +184,7 @@ BEGIN
   IF NOT FOUND OR q.number<>quota_number THEN RAISE EXCEPTION 'Primera cuota pendiente requerida.'; END IF;
   IF principal>loan.principal_cents OR principal>q.principal_cents-q.paid_principal_cents OR interest>q.interest_cents-q.paid_interest_cents OR fee>q.fee_cents-q.paid_fee_cents OR tax>q.tax_cents-q.paid_tax_cents OR penalty>q.penalty_cents-q.paid_penalty_cents THEN RAISE EXCEPTION 'Pago excede componente contractual.'; END IF;
   IF (SELECT COALESCE(sum(principal_cents-paid_principal_cents),0) FROM public.loan_contract_installments WHERE workspace_id=w AND loan_id=lid)<>loan.principal_cents OR
-  (SELECT COALESCE(sum(signed_cents),0) FROM public.journal_lines WHERE workspace_id=w AND account_id=acc)<>CASE WHEN direction_text='taken' THEN -loan.principal_cents ELSE loan.principal_cents END THEN RAISE EXCEPTION 'Capital de préstamo inconsistente.'; END IF;
+  (SELECT COALESCE(sum(signed_cents),0) FROM public.journal_lines WHERE workspace_id=w AND account_id=acc)<>(CASE WHEN direction_text='taken' THEN -loan.principal_cents ELSE loan.principal_cents END) THEN RAISE EXCEPTION 'Capital de préstamo inconsistente.'; END IF;
   IF nonprincipal>0 THEN
    SELECT id INTO system_acc FROM public.accounts WHERE workspace_id=w AND bootstrap_role=CASE WHEN direction_text='taken' THEN 'gasto' ELSE 'ingreso' END AND kind=CASE WHEN direction_text='taken' THEN 'gasto' ELSE 'ingreso' END AND currency='MXN' AND NOT is_archived FOR UPDATE;
    IF NOT FOUND THEN RAISE EXCEPTION 'Cuenta de resultados ausente.'; END IF;
