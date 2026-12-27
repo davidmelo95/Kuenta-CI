@@ -1,0 +1,29 @@
+{
+  "protocolVersion": 1,
+  "sourceSchemaVersion": 32,
+  "workspaceId": "10000000-0000-4000-8000-000000000001",
+  "deviceId": "10000000-0000-4000-8000-000000000002",
+  "createdAt": "2026-12-26T12:00:00.000Z",
+  "opId": "10000000-0000-4000-8000-000000000801",
+  "baseVersion": "0",
+  "type": "originate_generated_loan",
+  "payload": {
+    "loanId": "10000000-0000-4000-8000-000000000802",
+    "entryId": "10000000-0000-4000-8000-000000000803",
+    "cashAccountId": "10000000-0000-4000-8000-000000000016",
+    "cashLineId": "10000000-0000-4000-8000-000000000804",
+    "principalLineId": "10000000-0000-4000-8000-000000000805",
+    "economicDate": "2024-01-01",
+    "principalCents": "100",
+    "accountId": "10000000-0000-4000-8000-000000000806",
+    "name": "Préstamo de prueba",
+    "direction": "taken",
+    "annualRatePercent": "0",
+    "generation": {
+      "method": "manual",
+      "termMonths": 5,
+      "firstDueDate": "2024-01-31",
+      "monthlyPaymentCents": "100"
+    }
+  }
+}

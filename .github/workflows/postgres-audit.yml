@@ -354,7 +354,15 @@ jobs:
         run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/loan_payment_reversal.sql
       - name: Recheck original loan contract suite
         run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/contract_loans.sql
+      - name: Apply generated loan amortization
+        run: psql -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/0038_generated_loan_schedule.sql
+      - name: Verify generated loan schedule and parity fixtures
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/generated_loan.sql
+      - name: Recheck contractual loan and reversal
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/contract_loans.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/loan_payment_reversal.sql
       - name: Verify real concurrent MSI operations
         run: python3 supabase/tests/concurrent_msi.py
-      - name: Recheck closed loan reversal boundary after concurrency
-        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/loan_payment_reversal_boundary.sql
+      - name: Recheck closed generated loan boundary after concurrency
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/generated_loan_boundary.sql
