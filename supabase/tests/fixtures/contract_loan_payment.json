@@ -1,0 +1,25 @@
+{
+  "protocolVersion": 1,
+  "sourceSchemaVersion": 32,
+  "workspaceId": "10000000-0000-4000-8000-000000000001",
+  "deviceId": "10000000-0000-4000-8000-000000000002",
+  "createdAt": "2026-12-26T12:00:00.000Z",
+  "opId": "10000000-0000-4000-8000-000000000811",
+  "baseVersion": "1",
+  "type": "pay_loan_quota",
+  "payload": {
+    "loanId": "10000000-0000-4000-8000-000000000802",
+    "entryId": "10000000-0000-4000-8000-000000000812",
+    "cashAccountId": "10000000-0000-4000-8000-000000000016",
+    "cashLineId": "10000000-0000-4000-8000-000000000813",
+    "principalLineId": "10000000-0000-4000-8000-000000000814",
+    "economicDate": "2024-02-01",
+    "principalCents": "10000",
+    "quotaNumber": 1,
+    "interestCents": "200",
+    "feeCents": "100",
+    "taxCents": "16",
+    "penaltyCents": "0",
+    "nonPrincipalLineId": "10000000-0000-4000-8000-000000000815"
+  }
+}

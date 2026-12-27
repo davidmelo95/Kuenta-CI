@@ -339,7 +339,16 @@ jobs:
           for suite in msi_purchase msi_installment_payment msi_payment_changes msi_settlement msi_settlement_undo msi_calendar_revision msi_credit_refund msi_schedule_refund; do
             psql -X -v ON_ERROR_STOP=1 -f "supabase/tests/${suite}.sql"
           done
+
+      - name: Apply staged contractual loan commands
+        run: psql -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/0036_contract_loans.sql
+      - name: Verify loan origination and component payments
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/contract_loans.sql
+      - name: Recheck MSI integrated ledger after loans
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_integrated_audit.sql
+      - name: Audit closed loan boundary
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/contract_loans_boundary.sql
       - name: Verify real concurrent MSI operations
         run: python3 supabase/tests/concurrent_msi.py
-      - name: Recheck closed MSI boundary after concurrency
-        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_schedule_refund_boundary.sql
+      - name: Recheck closed loan boundary after concurrency
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/contract_loans_boundary.sql
