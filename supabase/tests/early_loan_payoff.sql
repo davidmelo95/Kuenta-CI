@@ -22,7 +22,7 @@ DO $$ DECLARE o jsonb:=(SELECT early_ctx.o FROM early_ctx);c jsonb:=(SELECT earl
   RAISE EXCEPTION 'Incorrect waiver accepted';
  EXCEPTION WHEN raise_exception THEN IF SQLERRM<>'Intereses futuros no coinciden con confirmación.' THEN RAISE; END IF; END;
  BEGIN
-  PERFORM public.apply_contract_loan(c||jsonb_build_object('type','pay_loan_multi','payload',c->'payload'-'expectedWaivedInterestCents'-'waiverReason'));
+  PERFORM public.apply_contract_loan(c||jsonb_build_object('type','pay_loan_multi','payload',(c->'payload')-'expectedWaivedInterestCents'-'waiverReason'));
   RAISE EXCEPTION 'Unconfirmed waiver accepted';
  EXCEPTION WHEN raise_exception THEN IF SQLERRM<>'Liquidación anticipada generada requiere ajuste de intereses futuros.' THEN RAISE; END IF; END;
  BEGIN
@@ -33,7 +33,7 @@ DO $$ DECLARE o jsonb:=(SELECT early_ctx.o FROM early_ctx);c jsonb:=(SELECT earl
  reply:=public.apply_contract_loan(c);
  IF reply->>'remainingPrincipalCents' IS DISTINCT FROM '0' OR reply->>'status' IS DISTINCT FROM 'active' OR reply->>'waivedInterestCents' IS DISTINCT FROM '102'
  OR pg_temp.loan_waiver_snapshot(w,lid) IS DISTINCT FROM '[[3300,50,0],[3333,0,68],[3367,0,34]]'::jsonb THEN RAISE EXCEPTION 'Early payoff mismatch'; END IF;
- last_p:=c||jsonb_build_object('type','pay_loan_multi','opId','10000000-0000-4000-8000-000000000931','baseVersion','2','payload',(c->'payload'-'expectedWaivedInterestCents'-'waiverReason')||jsonb_build_object('entryId','10000000-0000-4000-8000-000000000932','cashLineId','10000000-0000-4000-8000-000000000933','principalLineId',NULL,'principalCents','0','interestCents','51','nonPrincipalLineId','10000000-0000-4000-8000-000000000934','economicDate','2024-03-01'));
+ last_p:=c||jsonb_build_object('type','pay_loan_multi','opId','10000000-0000-4000-8000-000000000931','baseVersion','2','payload',((c->'payload')-'expectedWaivedInterestCents'-'waiverReason')||jsonb_build_object('entryId','10000000-0000-4000-8000-000000000932','cashLineId','10000000-0000-4000-8000-000000000933','principalLineId',NULL,'principalCents','0','interestCents','51','nonPrincipalLineId','10000000-0000-4000-8000-000000000934','economicDate','2024-03-01'));
  BEGIN
   PERFORM public.apply_contract_loan(jsonb_set(last_p,'{payload,interestCents}','"52"'));
   RAISE EXCEPTION 'Waived interest paid';
