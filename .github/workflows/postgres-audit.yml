@@ -371,7 +371,17 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -f supabase/tests/contract_loans.sql
           psql -X -v ON_ERROR_STOP=1 -f supabase/tests/loan_payment_reversal.sql
           psql -X -v ON_ERROR_STOP=1 -f supabase/tests/generated_loan.sql
+      - name: Apply staged early loan payoff
+        run: psql -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/0040_early_loan_payoff.sql
+      - name: Verify future interest waiver and restoration
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/early_loan_payoff.sql
+      - name: Recheck generated, multiquota and reversed loans
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/contract_loans.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/loan_payment_reversal.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/generated_loan.sql
+          psql -X -v ON_ERROR_STOP=1 -f supabase/tests/multi_loan_payment.sql
       - name: Verify real concurrent MSI operations
         run: python3 supabase/tests/concurrent_msi.py
-      - name: Recheck closed multi-loan boundary after concurrency
-        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/multi_loan_payment_boundary.sql
+      - name: Recheck closed early-loan boundary after concurrency
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/early_loan_payoff_boundary.sql
