@@ -329,3 +329,17 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_settlement_undo.sql
       - name: Audit closed adjusted refund boundary
         run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_schedule_refund_boundary.sql
+
+      - name: Apply MSI payment chronology alignment
+        run: psql -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/0035_msi_payment_chronology.sql
+      - name: Verify active reduction interactions and economic order
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_integrated_audit.sql
+      - name: Recheck MSI contracts on final schema
+        run: |
+          for suite in msi_purchase msi_installment_payment msi_payment_changes msi_settlement msi_settlement_undo msi_calendar_revision msi_credit_refund msi_schedule_refund; do
+            psql -X -v ON_ERROR_STOP=1 -f "supabase/tests/${suite}.sql"
+          done
+      - name: Verify real concurrent MSI operations
+        run: python3 supabase/tests/concurrent_msi.py
+      - name: Recheck closed MSI boundary after concurrency
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/msi_schedule_refund_boundary.sql
