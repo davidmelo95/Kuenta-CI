@@ -1,0 +1,33 @@
+{
+  "protocolVersion": 1,
+  "sourceSchemaVersion": 32,
+  "workspaceId": "10000000-0000-4000-8000-000000000001",
+  "deviceId": "10000000-0000-4000-8000-000000000002",
+  "opId": "10000000-0000-4000-8000-000000001031",
+  "baseVersion": "2",
+  "createdAt": "2026-12-26T12:00:00.000Z",
+  "type": "revise_loan_schedule",
+  "payload": {
+    "loanId": "10000000-0000-4000-8000-000000000802",
+    "paymentEntryId": "10000000-0000-4000-8000-000000000812",
+    "effectiveDate": "2024-01-15",
+    "reason": "Confirmación del acreedor",
+    "terms": [
+      {
+        "number": 1,
+        "principalCents": "2300",
+        "interestCents": "90"
+      },
+      {
+        "number": 2,
+        "principalCents": "3333",
+        "interestCents": "60"
+      },
+      {
+        "number": 3,
+        "principalCents": "3367",
+        "interestCents": "30"
+      }
+    ]
+  }
+}

@@ -390,7 +390,16 @@ jobs:
           for suite in contract_loans loan_payment_reversal generated_loan multi_loan_payment early_loan_payoff; do
             psql -X -v ON_ERROR_STOP=1 -f "supabase/tests/${suite}.sql"
           done
+      - name: Apply staged loan schedule revision and renegotiation
+        run: psql -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/migrations/0042_loan_schedule_revision.sql
+      - name: Verify first loan revision and correction
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/loan_schedule_revision.sql
+      - name: Recheck loan contracts on revised schema
+        run: |
+          for suite in contract_loans loan_payment_reversal generated_loan multi_loan_payment early_loan_payoff extra_loan_payment; do
+            psql -X -v ON_ERROR_STOP=1 -f "supabase/tests/${suite}.sql"
+          done
       - name: Verify real concurrent MSI operations
         run: python3 supabase/tests/concurrent_msi.py
-      - name: Recheck closed extra-loan boundary after concurrency
-        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/extra_loan_payment_boundary.sql
+      - name: Recheck closed loan revision boundary after concurrency
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/loan_schedule_revision_boundary.sql
